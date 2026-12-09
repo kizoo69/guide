@@ -1,18 +1,17 @@
 ---
 name: technical-writing
 description: >
-  Guidelines and standards for Korean technical writing and documentation.
-  Covers English terminology usage over phonetic transliteration, plain Korean
-  over obscure Hanja/OOP jargon, writing style (active, concise, concrete,
-  evidence-based), and avoidance of emoticons or filler words.
-  Use whenever authoring, translating, or reviewing technical documents,
-  posts, comments, or explanations in Korean.
+  Guidelines and standards for Korean technical writing and documentation,
+  building on the writing skill. Covers English terminology usage over phonetic
+  transliteration, avoiding obscure Hanja translations and OOP jargon,
+  expanding abbreviations, and concrete, evidence-based, context-rich technical
+  style with code formatting. Use whenever authoring, translating, or reviewing
+  technical documents, posts, comments, or explanations in Korean.
 ---
 
 # Korean Technical Writing Guidelines
 
-한국어로 기술 문서를 쓸 때 따르는 소프트웨어·프로그래밍 전문 용어와 문서 작성 규칙이다.
-공통 글쓰기 규칙(쉬운 말, 능동태, 한자어·`~적`/이모지 지양 등)을 따르며, 기술 문서 작성 시 이 스킬의 지침을 얹는다.
+이 문서는 `writing` 스킬(`../writing/SKILL.md`)의 한국어 글쓰기 기본 원칙 위에 소프트웨어·프로그래밍 전문 용어와 기술 문서 작성 규칙을 얹은 하위 지침이다.
 
 ## Terminology Standards
 
@@ -37,7 +36,6 @@ description: >
   - 재귀(호출) → recursion, 객체 → object, 개체 → entity, 객체 지향 → object-oriented,
     상속 → inheritance, 명령줄 → command line, 기민 → agile,
     예외 → exception, 부동소수점 → floating point
-- 기술 용어가 아닌 딱딱한 한자어는 쉬운 말로 바꾼다 — [Wrong] "임의로 지정할" — [Right] "마음대로 정할"
 
 ### 3. Terms That Are Already Korean
 
@@ -89,9 +87,3 @@ Java·C++·C#은 `class`(dynamic module 정의)와 type(값의 집합 정의)을
 - **Be Evidence-Based**: 측정값, test 결과, 문서 근거로 주장을 받친다
 - **Include Context**: 무엇을 했는지만이 아니라 왜 그렇게 정했는지 쓴다
 - **Use Code Formatting**: code 용어는 backtick으로 감싼다 — `font-family`, `@font-face`, `pyftsubset`
-- **Avoid `~적` expressions**: [Wrong] 직관적으로, 개념적으로, 수학적 — 더 구체적으로 고쳐 쓰거나 원어를 쓴다
-- **Avoid unnecessary "주어진(given)"**: [Wrong] "주어진 text 다음에" — [Right] "text 다음에"
-- **Avoid filler phrases**: [Wrong] 놀랍게도, 흥미롭게도, 중요한 점은, 사실상 — 사실만 바로 쓴다
-- **Use simple words**: 뜻이 분명하면 쉬운 말을 쓴다 — [Wrong] 변환하다, 수행하다, 활용하다, 추가하다, 통합하다 — [Right] 바꾸다, 하다, 쓰다, 더하다, 묶다, 엮다, 짜다
-- **Avoid progressive tense when simple present works**: [Wrong] "길어지고 있어요" — [Right] "길어요"
-- **Avoid Emoticons and Icons**: 제목, 헤더, 목록에 이모지나 불필요한 특수문자를 넣지 않는다

@@ -9,7 +9,8 @@ Loaded on demand. Each skill is a `skills/<name>/SKILL.md` file.
 - **[Programming](./skills/programming/SKILL.md)**: Language-independent principles for writing, refactoring, and reviewing code. Shell Standards and Java Defaults build on it.
 - **[Shell Standards](./skills/shell-standards/SKILL.md)**: Output discipline, implementation patterns, and naming for shell scripts.
 - **[Java Defaults](./skills/java-defaults/SKILL.md)**: Default configurations, dependencies, and testing conventions for Java projects.
-- **[Technical Writing](./skills/technical-writing/SKILL.md)**: Rules and conventions for technical writing and documentation in Korean.
+- **[Writing](./skills/writing/SKILL.md)**: Core principles for plain, clear Korean writing and editing. Technical Writing builds on it.
+- **[Technical Writing](./skills/technical-writing/SKILL.md)**: Terminology and documentation conventions for technical writing in Korean. Builds on Writing.
 - **[Pedagogical Principles](./skills/pedagogical-principles/SKILL.md)**: Core pedagogical principles for designing and reviewing educational materials.
 - **[Workbook Authoring](./skills/workbook-authoring/SKILL.md)**: Guidelines, dialogue structure, tags, and review checklist for workbook authoring. Builds on Pedagogical Principles and Technical Writing.
 
