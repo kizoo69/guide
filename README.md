@@ -26,6 +26,8 @@ cd guide
 
 To link skills kept outside this clone, name their directory with `-s`, before any `<skills_dir>`: `./install.sh -s <source_dir> [skills_dir ...]`. It links only the skills in `<source_dir>`, under the same rules as below. Use the same path on every run: links are matched by path, and symlinks in it are not resolved.
 
+`-p` only removes links left by deleted skills and links nothing. When a skill moves from one source to another, run it for the old source first; otherwise the dangling link blocks the new one.
+
 - Skills refer to each other by relative path, so all of them are linked or none.
 - Links point into the clone. Edits apply without reinstalling (a new session may be needed); `git pull` is the update.
 - Run `./install.sh` again after moving the clone or adding a skill. It is safe to rerun and removes links left by deleted skills.

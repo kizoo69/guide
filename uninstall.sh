@@ -13,7 +13,8 @@ case "${1:-}" in
 	-h | --help) usage ;;
 esac
 
-REPO_DIR="$(cd "$(dirname "$0")" && pwd -P)"
+# With CDPATH set, cd may print the directory or go elsewhere.
+REPO_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd -P)"
 SKILLS_DIR="${REPO_DIR}/skills"
 
 [ "$#" -eq 0 ] && set -- "${HOME}/.claude/skills" "${HOME}/.gemini/antigravity-cli/skills"
