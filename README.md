@@ -24,6 +24,8 @@ cd guide
 
 `install.sh` symlinks every skill into each harness it finds: `~/.claude/skills/` (Claude Code) and `~/.gemini/antigravity-cli/skills/` (Antigravity CLI). To link into another directory, pass it as an argument: `./install.sh <skills_dir>`.
 
+To link skills kept outside this clone, name their directory with `-s`, before any `<skills_dir>`: `./install.sh -s <source_dir> [skills_dir ...]`. It links only the skills in `<source_dir>`, under the same rules as below. Use the same path on every run: links are matched by path, and symlinks in it are not resolved.
+
 - Skills refer to each other by relative path, so all of them are linked or none.
 - Links point into the clone. Edits apply without reinstalling (a new session may be needed); `git pull` is the update.
 - Run `./install.sh` again after moving the clone or adding a skill. It is safe to rerun and removes links left by deleted skills.
@@ -36,4 +38,4 @@ cd guide
 ./uninstall.sh
 ```
 
-Removes only the links that point into this clone. Skills from other sources stay.
+Removes only the links that point into this clone. Skills from other sources, including links made with `-s`, stay.
