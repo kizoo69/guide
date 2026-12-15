@@ -3,6 +3,11 @@
 
 set -u
 
+# printf, because echo in dash expands backslashes in a path.
+error() {
+	printf 'Error: %s\n' "$1" >&2
+}
+
 usage() {
 	echo "Usage: $(basename "$0") [skills_dir ...]" >&2
 	echo "  With no argument, clean ~/.claude/skills and ~/.gemini/antigravity-cli/skills." >&2
@@ -27,7 +32,7 @@ for target_dir in "$@"; do
 		case "$(readlink "${link}")" in
 			"${SKILLS_DIR}"/*)
 				rm "${link}" || {
-					echo "Error: failed to remove ${link}" >&2
+					error "failed to remove ${link}"
 					result=1
 				}
 				;;

@@ -7,6 +7,11 @@ set -u
 
 # With CDPATH set, cd may print the directory or go elsewhere, so each cd clears it.
 
+# printf, because echo in dash expands backslashes in a path.
+error() {
+	printf 'Error: %s\n' "$1" >&2
+}
+
 usage() {
 	echo "Usage: $(basename "$0") [-p] [-s source_dir] [skills_dir ...]" >&2
 	echo "  -p             only remove links left by deleted skills; link nothing" >&2
@@ -27,14 +32,14 @@ while [ "$#" -gt 0 ]; do
 			;;
 		-s)
 			[ -n "${2:-}" ] || {
-				echo "Error: -s needs a source directory" >&2
+				error "-s needs a source directory"
 				usage
 			}
 			source_dir="$2"
 			shift 2
 			;;
 		-*)
-			echo "Error: unknown option: $1" >&2
+			error "unknown option: $1"
 			usage
 			;;
 		*) break ;;
@@ -45,7 +50,7 @@ done
 for target_dir in "$@"; do
 	case "${target_dir}" in
 		-*)
-			echo "Error: options must come before skills_dir: ${target_dir}" >&2
+			error "options must come before skills_dir: ${target_dir}"
 			usage
 			;;
 	esac
@@ -55,14 +60,14 @@ if [ -n "${source_dir}" ]; then
 	# Symlinks stay unresolved (no pwd -P) so that links already made through the
 	# given path are recognized.
 	SKILLS_DIR="$(CDPATH= cd -- "${source_dir}" && pwd)" || {
-		echo "Error: skills directory not found: ${source_dir}" >&2
+		error "skills directory not found: ${source_dir}"
 		exit 1
 	}
 else
 	REPO_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd -P)"
 	SKILLS_DIR="${REPO_DIR}/skills"
 	[ -d "${SKILLS_DIR}" ] || {
-		echo "Error: skills directory not found: ${SKILLS_DIR}" >&2
+		error "skills directory not found: ${SKILLS_DIR}"
 		exit 1
 	}
 fi
@@ -75,7 +80,7 @@ prune_dangling() {
 		case "$(readlink "${link}")" in
 			"${SKILLS_DIR}"/*)
 				rm "${link}" || {
-					echo "Error: failed to remove dangling link ${link}" >&2
+					error "failed to remove dangling link ${link}"
 					prune_status=1
 				}
 				;;
@@ -90,7 +95,7 @@ prune_dangling() {
 install_into() {
 	target_dir="$1"
 	mkdir -p "${target_dir}" || {
-		echo "Error: cannot create ${target_dir}" >&2
+		error "cannot create ${target_dir}"
 		return 1
 	}
 	prune_dangling "${target_dir}" || return 1
@@ -106,25 +111,25 @@ install_into() {
 		target="${target_dir}/${name}"
 		[ -L "${target}" ] && [ "$(readlink "${target}")" = "${origin}" ] && continue
 		if [ -e "${target}" ] || [ -L "${target}" ]; then
-			echo "Error: ${target} already exists and is not a link to ${origin}" >&2
+			error "${target} already exists and is not a link to ${origin}"
 			conflicts=1
 			continue
 		fi
 		set -- "$@" "${name}"
 	done
 	[ "${conflicts}" -eq 0 ] || {
-		echo "Error: nothing linked into ${target_dir}; move the entries above and rerun" >&2
+		error "nothing linked into ${target_dir}; move the entries above and rerun"
 		return 1
 	}
 
 	linked=0
 	for name in "$@"; do
 		ln -s "${SKILLS_DIR}/${name}" "${target_dir}/${name}" || {
-			echo "Error: failed to link ${SKILLS_DIR}/${name} to ${target_dir}/${name}; undoing this run" >&2
+			error "failed to link ${SKILLS_DIR}/${name} to ${target_dir}/${name}; undoing this run"
 			for undo_name in "$@"; do
 				[ "${linked}" -gt 0 ] || break
 				rm "${target_dir}/${undo_name}" ||
-					echo "Error: failed to remove ${target_dir}/${undo_name}" >&2
+					error "failed to remove ${target_dir}/${undo_name}"
 				linked=$((linked - 1))
 			done
 			return 1
@@ -141,7 +146,7 @@ if [ "$#" -eq 0 ]; then
 		set -- "$@" "${HOME}/.gemini/antigravity-cli/skills"
 	fi
 	[ "$#" -gt 0 ] || {
-		echo "Error: no harness found (~/.claude or ~/.gemini); pass a skills directory" >&2
+		error "no harness found (~/.claude or ~/.gemini); pass a skills directory"
 		exit 1
 	}
 fi
