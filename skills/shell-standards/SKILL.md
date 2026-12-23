@@ -26,9 +26,10 @@ description: >
 3.  **Dynamic Naming**: Never hardcode the script name in output messages. Use `$(basename "$0")` to ensure consistency if the filename changes.
 4.  **Comments**: Apply DRY (Don't Repeat Yourself). Do not write comments that just repeat what the code clearly says.
 5.  **Standard Output**: Differentiate simple warnings from fatal errors.
-6.  **POSIX Compliance**: Avoid Bash-isms (`[[ ]]`, `==`) unless the shebang is explicitly `bash`.
+6.  **POSIX Compliance**: Avoid Bash-isms (`[[ ]]`, `==`) unless the shebang is explicitly `bash`. On macOS `/bin/sh` is bash 3.2 and accepts bash extensions, so verify POSIX scripts with `dash` as well.
 7.  **Idempotency**: A script must be safe to run repeatedly without side effects.
 8.  **Safe Overwrites**: Back up a file before overwriting it.
+9.  **Sourceable Helpers**: A child process cannot modify its parent shell's environment, and `export -f` works only in bash (not zsh or dash). Any helper that mutates caller variables (such as `PATH`) must be a function loaded via `.` (source), not an executable script or exported function.
 
 ## Naming
 
